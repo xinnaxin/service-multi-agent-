@@ -1,0 +1,50 @@
+# 环境变量（含密钥，禁止上传）
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志
+*.log
+logs/
+
+# 数据文件
+data/
+*.db
+*.sqlite3
+
+# Docker 卷数据
+mysql_data/
+redis_data/
+milvus_data/
+etcd_data/
+minio_data/
+
+# 临时文件
+*.tmp
+*.bak
+*.cache
+_selftest.py

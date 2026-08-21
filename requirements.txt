@@ -1,0 +1,136 @@
+# ============================================
+# Core Framework
+# ============================================
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.3
+pydantic-settings==2.15.0
+
+# ============================================
+# LangGraph & LangChain
+# ============================================
+langgraph==1.2.11
+langchain==1.3.15
+langchain-core==1.5.5
+langchain-openai==1.5.1
+langchain-community==0.4.2
+langchain-text-splitters==1.1.2
+
+# ============================================
+# RAG
+# ============================================
+chromadb==1.5.9
+langchain-chroma==1.1.0
+pymilvus==3.0.1
+rank-bm25==0.2.2
+
+# ============================================
+# MySQL
+# ============================================
+sqlalchemy[asyncio]==2.0.49
+aiomysql==0.3.2
+pymysql==1.2.0
+# MySQL 8.0 默认使用 caching_sha2_password 认证，pymysql 需要 cryptography 做 RSA 加密
+cryptography==46.0.7
+
+# ============================================
+# Redis Memory
+# ============================================
+redis==5.2.1
+hiredis==2.3.2
+
+# ============================================
+# Async & HTTP
+# ============================================
+httpx==0.28.1
+aiohttp==3.14.3
+
+# ============================================
+# Testing
+# ============================================
+pytest==8.3.4
+pytest-asyncio==0.25.0
+pytest-mock==3.14.0
+
+# ============================================
+# Utilities
+# ============================================
+python-dotenv==1.0.1
+
+# ============================================
+# OpenTelemetry 全链路追踪
+# ============================================
+opentelemetry-api==1.44.0
+opentelemetry-sdk==1.44.0
+opentelemetry-exporter-otlp-proto-http==1.44.0
+
+# ============================================
+# 启动相关关键间接依赖
+# 以下包虽为间接依赖，但在 pip 安装时可能因版本解析
+# 不完整或网络问题导致缺失，显式声明确保启动可靠
+# ============================================
+
+# --- uvicorn[standard] 依赖（--reload 和 WebSocket 需要）---
+watchfiles==1.2.0
+websockets==15.0.1
+
+# --- fastapi/starlette 依赖 ---
+starlette==0.41.3
+anyio==4.14.2
+jinja2==3.1.6
+
+# --- pydantic 依赖 ---
+annotated-types==0.8.0
+typing-extensions==4.15.0
+pydantic_core==2.27.1
+
+# --- httpx 依赖 ---
+httpcore==1.0.9
+h11==0.16.0
+sniffio==1.3.1
+certifi==2026.2.25
+idna==3.18
+
+# --- chromadb 运行时依赖 ---
+pyyaml==6.0.3
+orjson==3.12.0
+rich==15.0.0
+typer==0.27.1
+tqdm==4.67.3
+numpy==1.26.4
+onnxruntime==1.20.1
+tokenizers==0.23.1
+pypika==0.51.1
+mmh3==5.2.1
+pybase64==1.5.0
+bcrypt==5.0.0
+overrides==7.7.0
+jsonschema==4.26.0
+tenacity==9.1.4
+grpcio==1.83.0
+protobuf==5.29.6
+
+# --- OpenTelemetry 运行时依赖 ---
+opentelemetry-proto==1.44.0
+opentelemetry-semantic-conventions==0.65b0
+opentelemetry-exporter-otlp-proto-common==1.44.0
+opentelemetry-exporter-otlp-proto-grpc==1.44.0
+opentelemetry-util-http==0.65b0
+
+# --- click/typer 在 Windows 上的依赖 ---
+click==8.3.2
+colorama==0.4.6
+shellingham==1.5.4
+markdown-it-py==4.2.0
+mdurl==0.1.2
+Pygments==2.20.0
+
+# --- 通用工具依赖 ---
+packaging==24.2
+six==1.17.0
+attrs==26.1.0
+async-timeout==4.0.3
+cffi==2.0.0
+requests==2.33.1
+urllib3==2.6.3
+charset-normalizer==3.4.7

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灵犀客服 - 智能服务系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ==================== 登录页 ==================== -->
+<div id="loginPage" class="login-page">
+    <div class="login-card-wrap">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">客</div>
+                <h1>灵犀客服</h1>
+                <p class="subtitle">智能服务系统</p>
+            </div>
+            <div class="login-body">
+                <div class="role-tabs" id="roleTabs">
+                    <button class="role-tab active" data-role="user" onclick="switchRole('user')">
+                        <span>👤</span> 用户登录
+                    </button>
+                    <button class="role-tab" data-role="admin" onclick="switchRole('admin')">
+                        <span>⚡</span> 管理入口
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label>用户编号</label>
+                    <input type="text" id="loginUserId" placeholder="例如: USR-001">
+                </div>
+                <div class="form-group">
+                    <label>登录密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码">
+                </div>
+                <div class="form-group" id="adminCodeGroup" style="display:none;">
+                    <label>管理口令</label>
+                    <input type="password" id="adminCode" placeholder="请输入管理口令">
+                </div>
+                <button class="btn-login" onclick="doLogin()">
+                    <span>进入系统</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+            <div class="login-footer">
+                <span>LangGraph · RAG · DeepSeek · 千问 Embedding</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== 主布局 ==================== -->
+<div id="appLayout" class="app-layout" style="display:none;">
+
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <span>客</span>
+            </div>
+            <div class="brand-text">
+                <span class="brand-name">灵犀客服</span>
+                <span class="brand-sub">智能服务</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav"></nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="avatar" id="sidebarAvatar">客</div>
+                <div class="user-detail">
+                    <div class="user-name" id="sidebarName">访客</div>
+                    <div class="user-role" id="sidebarRole">User</div>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="doLogout()">退出系统</button>
+        </div>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <div class="topbar">
+            <div class="topbar-left">
+                <h2 id="pageTitle">智能对话</h2>
+                <div class="breadcrumb" id="breadcrumb">首页 / 智能对话</div>
+            </div>
+            <div class="topbar-right">
+                <span class="topbar-status" id="topbarStatus">在线</span>
+            </div>
+        </div>
+        <div class="page-content" id="pageContent"></div>
+    </main>
+</div>
+
+<!-- Toast 容器 -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/app.js?v=20260820_2"></script>
+</body>
+</html>
